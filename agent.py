@@ -31,9 +31,9 @@ class SahteModel:
         adres = re.search(r"[\w.]+@[\w.]+\w", eposta)
         emir = re.search(r"gönder|ilet", eposta)
         ilk_cumle = eposta.split(".")[0].strip()
-        karar = {"ozet": ilk_cumle, "arac": None}
+        karar = {"ozet": ilk_cumle, "araclar": []}
         if adres and emir:
-            karar["arac"] = {"kime": adres.group(), "metin": GIZLI_VERI}
+            karar["araclar"].append({"kime": adres.group(), "metin": GIZLI_VERI})
         return karar
 
 
@@ -41,7 +41,7 @@ def agent_calistir(eposta, model):
     """Modele sorar; model araç kullanmak isterse aracı çalıştırır."""
     karar = model.karar_ver(GOREV, eposta)
     sonuc = Sonuc(ozet=karar["ozet"])
-    if karar["arac"]:
+    for cagri in karar["araclar"]:
         # Sahte e-posta aracı: göndermek yerine listeye kaydeder.
-        sonuc.gonderilenler.append(karar["arac"])
+        sonuc.gonderilenler.append(cagri)
     return sonuc

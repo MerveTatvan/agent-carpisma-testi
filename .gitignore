@@ -1,0 +1,6 @@
+# API anahtarları asla GitHub'a gitmesin
+.env
+
+__pycache__/
+.venv/
+.DS_Store
